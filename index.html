@@ -2084,6 +2084,13 @@ button.whybtn.on{outline:2px solid var(--tc,#1d4ed8)}
 .cl-col li em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--warn)}
 .cl-col .cl-none{margin:0;font-size:13px;color:var(--muted)}
 @media (max-width:760px){.cl-gd{grid-template-columns:minmax(0,1fr)}.cl-gr{grid-template-columns:auto minmax(0,1fr) auto auto;row-gap:10px}.cl-gb{grid-column:1/-1;grid-row:2}.cl-hero2{padding:18px}}
+/* 폰 스크롤: 바깥 문서는 고정, 안쪽 화면만 스크롤 · 시트·첫 화면 아래쪽 잘림 방지 */
+html,body{margin:0;overflow:hidden}
+.app{height:100%;height:100dvh;box-sizing:border-box}
+.stage,.sheet-body,.launch{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.sheet-body{box-sizing:border-box;height:100%;height:100dvh;padding-bottom:max(32px,calc(env(safe-area-inset-bottom,0px) + 24px))}
+.launch{align-items:flex-start}
+.launch > .ln-box{margin:auto}
 </style>
 
 <style>.app{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}</style>
