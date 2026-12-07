@@ -2089,6 +2089,7 @@ button.whybtn.on{outline:2px solid var(--tc,#1d4ed8)}
 .tc-pt{font-size:15px;color:var(--muted);font-weight:600}.tc-pt b{color:var(--ink)}.tc-doc .abgrid:not(.picked) .big-ab{min-height:clamp(180px,24vh,240px);gap:14px;padding:22px}.tc-doc .abgrid:not(.picked) .big-ab .ab{width:56px;height:56px;font-size:28px;border-radius:16px}.tc-doc .abgrid:not(.picked) .big-ab h3{font-size:clamp(20px,2.3vw,28px)}
 .wr-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media (max-width:900px){.wr-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:560px){.wr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}.wr-c{border:0;background:var(--card);border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:4px;text-align:left;cursor:pointer;font:inherit;color:inherit;min-height:92px;justify-content:center;transition:background .15s}.wr-c:hover{background:var(--card2)}.wr-c b{font-size:19px;font-weight:800;letter-spacing:-.03em}.wr-c span{font-size:13px;color:var(--muted)}.wr-q{gap:14px}.wr-q .k{color:var(--tc)}.wr-opts{display:flex;flex-wrap:wrap;gap:8px}.wr-o{border:0;background:var(--bg);border-radius:14px;padding:12px 18px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;color:var(--ink)}.wr-o.ok{background:var(--ok);color:#fff}.wr-o.no{background:var(--warn-soft);color:var(--warn)}.wr-o.dim{opacity:.45}.wr-res{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:16px;background:var(--bg)}.wr-mark{align-self:flex-start;font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:999px}.wr-mark.ok{background:var(--ok-soft);color:var(--ok)}.wr-mark.no{background:var(--warn-soft);color:var(--warn)}.wr-num{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.04em;color:var(--tc);line-height:1.2}.wr-res small{font-size:12px;color:var(--muted2)}.wr-br{align-items:flex-start;gap:8px;padding:24px 26px}.wr-br b{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.035em;line-height:1.35;color:#fff}.wr-br .k{color:#FFB46E!important}.wr-ans{font-size:clamp(18px,2vw,22px);font-weight:700;color:#FFB46E}.wr-go{display:flex;flex-wrap:wrap;gap:10px}.wr-go .btn{height:54px;padding:0 24px;font-size:16px}
 .wr-mode{align-self:flex-start}.wd-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:34px 20px;border-radius:24px;background:color-mix(in srgb,var(--tc) 10%,var(--card));text-align:center}.wd-n{font-size:13px;font-weight:700;color:var(--muted)}.wd-nm{font-size:clamp(40px,6vw,64px);font-weight:800;letter-spacing:-.05em;line-height:1.1;color:var(--tc)}.wd-h{font-size:14px;color:var(--muted)}.wd-rows{display:flex;flex-direction:column;gap:10px}.wd-r{border:0;background:var(--card);border-radius:18px;padding:16px 20px;display:flex;flex-direction:column;gap:4px;text-align:left;cursor:pointer;font:inherit;color:inherit}.wd-r .k{color:var(--tc)}.wd-r em{font-style:normal;font-size:15px;color:var(--muted2)}.wd-r b{font-size:clamp(17px,1.9vw,20px);font-weight:700;letter-spacing:-.02em;line-height:1.5}.wd-r.on{background:color-mix(in srgb,var(--tc) 8%,var(--card))}.wd-ctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}.wd-ctl .btn{height:50px}
+.wd-bh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px}.wd-bh span{font-size:18px;font-weight:800;letter-spacing:-.03em}.wd-bh em{font-style:normal;font-size:13.5px;color:var(--muted)}.wd-bl .wd-r b{font-weight:600}
 /* 폰 스크롤: 바깥 문서는 고정, 안쪽 화면만 스크롤 · 시트·첫 화면 아래쪽 잘림 방지 */
 html,body{margin:0;overflow:hidden}
 .app{height:100%;height:100dvh;box-sizing:border-box}
@@ -3856,47 +3857,47 @@ function pdfUpload(kind, files){ if(!files||!files.length) return; S.pdfBusy=tru
     render(); if(S._scrollCmp){ S._scrollCmp=false; setTimeout(function(){ var el=document.querySelector(".pc-steps")||document.querySelector(".pc-cmp"); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); },60); } }).catch(function(e){ S.pdfBusy=false; S.pdfErr= (e&&e.message==="load")? "PDF 읽기 도구를 못 불러왔어요 · 인터넷 연결을 확인해 주세요" : "PDF를 읽지 못했어요 · 비밀번호가 걸린 파일인지 확인해 주세요"; render(); }); }
 /* ================= 걱정되는 병 → 암·뇌·심 ================= */
 var WORRY=[
- {id:"dementia", nm:"치매", hook:"깜빡깜빡 · 부모님",
+ {id:"dementia", bl:["치매가 왜 생기는지 아세요? 크게 두 가지예요. 뇌세포가 서서히 줄어드는 알츠하이머, 그리고 뇌혈관 문제로 오는 혈관성 치매요.","혈관성 치매는 뇌로 가는 혈관이 막히거나 터져서, 뇌세포가 상해서 생겨요. 치매의 20~30% 정도예요.","그런데 뇌혈관이 막히거나 터지면, 치매만 올까요?","그보다 먼저 오는 게 뇌경색, 뇌출혈이에요. 그래서 치매가 걱정되시면, 뇌혈관부터 같이 봐야 해요."], nm:"치매", hook:"깜빡깜빡 · 부모님",
   what:"기억력·판단력이 떨어져 혼자 생활하기 어려워지는 병", cause:"알츠하이머 약 50~60% · 혈관성 치매 약 20~30%", link:"혈관성 치매는 뇌혈관이 막히거나 터져서 와요 · 그 전에 뇌경색·뇌출혈이 먼저 와요",
   q:"치매 중에, 혈관 때문에 오는 치매도 있을까요?", o:[["있어요",1],["없어요",0]],
   num:"20~30%", ex:"혈관성 치매 · 뇌혈관이 막히거나 터져서 생겨요", src:"서울아산병원",
   br:"그럼 뇌혈관이 막히거나 터지면, 치매만 올까요?", ans:"그보다 먼저 뇌경색 · 뇌출혈이 와요", to:[["brain","뇌"]]},
- {id:"bp", nm:"고혈압", hook:"혈압약 드세요?",
+ {id:"bp", bl:["고혈압은 왜 생길까요? 짜게 먹거나, 살이 찌거나, 운동이 부족하거나, 나이가 들면서 많이 생겨요.","혈압이 높다는 건, 혈관이 매일 센 압력을 받고 있다는 뜻이에요.","그 압력을 머리 혈관도 매일 똑같이 받으면, 어떻게 될까요?","터지면 뇌출혈, 막히면 뇌경색이에요. 고칠 수 있는 뇌졸중 원인 중에 가장 흔한 게 고혈압이에요."], nm:"고혈압", hook:"혈압약 드세요?",
   what:"혈관 속 압력이 계속 높은 상태", cause:"짠 음식 · 비만 · 운동 부족 · 나이 · 가족력", link:"고칠 수 있는 뇌졸중 위험 요인 중 가장 흔해요 · 계속 센 압력을 받은 혈관이 터지거나 막혀요",
   q:"뇌졸중을 부르는 것 중, 고칠 수 있는데 가장 흔한 건?", o:[["흡연",0],["고혈압",1],["당뇨",0]],
   num:"고혈압", ex:"고칠 수 있는 뇌졸중 위험 요인 중 가장 흔해요", src:"질병관리청",
   br:"높은 압력을 매일 받는 뇌혈관, 계속 버틸 수 있을까요?", ans:"터지면 뇌출혈 · 막히면 뇌경색", to:[["brain","뇌"],["heart","심장"]]},
- {id:"dm", nm:"당뇨", hook:"당 수치 · 공복혈당",
+ {id:"dm", bl:["당뇨는 인슐린이 부족하거나 잘 안 들어서, 피 속 당이 계속 높은 상태예요. 부모님이나 형제가 당뇨면 위험이 3.5배예요.","당이 높은 피가 오래 지나가면, 혈관이 조금씩 상해요.","그럼 그 피가 매일 지나가는 심장 혈관은 괜찮을까요?","당뇨가 있으면 심장·혈관 병 위험이 남자 2~3배, 여자 3~5배예요. 좁아지면 협심증, 막히면 심근경색이에요."], nm:"당뇨", hook:"당 수치 · 공복혈당",
   what:"피 속 당이 계속 높은 상태", cause:"인슐린이 부족하거나 잘 안 들어요 · 부모·형제가 당뇨면 위험 3.5배", link:"당이 많은 피가 혈관을 상하게 해요 · 심장·혈관 병 위험 남성 2~3배, 여성 3~5배",
   q:"당뇨가 있으면, 심장·혈관 병 위험은 어떨까요?", o:[["비슷해요",0],["2~5배 높아요",1]],
   num:"최대 5배", ex:"남성 2~3배 · 여성 3~5배", src:"질병관리청",
   br:"당이 많은 피가 매일 지나가는 심장 혈관, 괜찮을까요?", ans:"좁아지면 협심증 · 막히면 심근경색", to:[["heart","심장"]]},
- {id:"chol", nm:"고지혈증", hook:"콜레스테롤 · LDL",
+ {id:"chol", bl:["고지혈증은 피 속에 콜레스테롤 같은 기름이 너무 많은 거예요. 기름진 식사, 비만, 운동 부족, 가족력이 원인이에요.","그 기름이 혈관 벽에 조금씩 쌓이면, 혈관이 점점 좁아져요.","그럼 심장으로 가는 혈관이 좁아지면, 어떻게 될까요?","좁아지면 협심증, 꽉 막히면 심근경색이에요. 머리 혈관이 막히면 뇌경색이고요."], nm:"고지혈증", hook:"콜레스테롤 · LDL",
   what:"피 속 콜레스테롤·중성지방이 너무 많은 상태", cause:"기름진 식사 · 비만 · 운동 부족 · 가족력", link:"기름이 혈관 벽에 쌓여 좁아져요 · LDL이 높을수록 뇌경색 위험이 커져요",
   q:"LDL 콜레스테롤이 높으면, 어떤 뇌졸중 위험이 커질까요?", o:[["혈관이 터지는 뇌출혈",0],["혈관이 막히는 뇌경색",1]],
   num:"뇌경색", ex:"LDL이 높을수록 혈관이 막히는 뇌졸중 위험이 커져요", src:"질병관리청",
   br:"혈관 벽에 쌓이는 기름, 머리에만 쌓일까요?", ans:"심장 혈관에 쌓이면 협심증 · 심근경색", to:[["heart","심장"],["brain","뇌"]]},
- {id:"af", nm:"부정맥", hook:"두근두근 · 심방세동",
+ {id:"af", bl:["부정맥은 심장이 규칙적으로 안 뛰는 거예요. 그중 흔한 심방세동은 나이 들수록 늘어서, 80세 이상은 10명 중 1명꼴이에요.","심장이 제대로 안 뛰면, 심장 안에 피가 고여서 덩어리(피떡)가 생길 수 있어요.","그 피떡이 피를 타고 머리로 가면, 어떻게 될까요?","뇌혈관을 막아요. 그래서 심방세동이 있으면 뇌졸중 위험이 약 5배예요."], nm:"부정맥", hook:"두근두근 · 심방세동",
   what:"심장이 불규칙하게 뛰는 병", cause:"나이가 들수록 늘어요 · 80세 이상 약 10%가 심방세동", link:"심장에 고인 피가 덩어리(피떡)가 돼서 머리로 가요 · 뇌졸중 위험 약 5배",
   q:"심방세동이 있으면, 뇌졸중 위험은 몇 배일까요?", o:[["2배",0],["5배",1],["10배",0]],
   num:"약 5배", ex:"심장에 고인 피가 덩어리(피떡)가 돼요 · 뇌경색 약 20%가 심장에서 온 피떡", src:"대한부정맥학회 · 질병관리청",
   br:"심장에서 생긴 피떡이 머리로 가면요?", ans:"뇌혈관을 막아요 · 뇌경색", to:[["brain","뇌"]]},
- {id:"liver", nm:"간 질환", hook:"간 수치 · B형간염 · 지방간",
+ {id:"liver", bl:["간 질환은 B형·C형 간염, 술, 지방간 때문에 간에 염증이 오래가는 거예요.","염증이 오래가면 간이 점점 딱딱하게 굳어요. 이걸 간경변이라고 해요.","그럼 굳어 버린 간은, 거기서 끝날까요?","간경변을 거쳐 간암까지 갈 수 있어요. 우리나라 간암 환자 4명 중 3명은 간염이 원인이에요."], nm:"간 질환", hook:"간 수치 · B형간염 · 지방간",
   what:"간에 염증이 오래가면서 간이 굳어 가는 병", cause:"B형·C형 간염 · 술 · 지방간", link:"간염이 오래가면 간경변을 거쳐 간암까지 · 국내 간암 약 4명 중 3명이 간염 때문",
   q:"우리나라 간암, 가장 큰 원인은 뭘까요?", o:[["술",0],["간염",1]],
   num:"4명 중 3명", ex:"국내 간암 환자 약 4분의 3이 간염 때문이에요", src:"서울아산병원 교수 인터뷰",
   br:"간염이 오래가면, 어디까지 갈까요?", ans:"간경변을 거쳐 간암까지", to:[["cancer","암"]]},
- {id:"kidney", nm:"콩팥 질환", hook:"신장 수치 · 투석",
+ {id:"kidney", bl:["콩팥 기능이 3개월 넘게 떨어져 있으면 만성콩팥병이에요. 대표 원인이 당뇨랑 고혈압이에요.","당뇨·고혈압은 콩팥 속 가는 혈관을 상하게 해요.","그런데 당뇨·고혈압으로 상하는 혈관이, 콩팥에만 있을까요?","심장 혈관도 같이 상해요. 그래서 만성콩팥병이 있으면 심장·혈관 합병증과 사망 위험이 같이 올라가요."], nm:"콩팥 질환", hook:"신장 수치 · 투석",
   what:"콩팥 기능이 3개월 넘게 떨어진 상태 (만성콩팥병)", cause:"당뇨 · 고혈압 · 사구체 질환 등", link:"심장·혈관 합병증과 사망 위험이 같이 올라가요 · 사망 위험 정상인의 7.2배",
   q:"만성콩팥병의 대표 원인 두 가지는?", o:[["술 · 담배",0],["당뇨 · 고혈압",1]],
   num:"당뇨 · 고혈압", ex:"콩팥이 나빠지면 심장·혈관 합병증과 사망 위험도 같이 올라가요", src:"질병관리청",
   br:"당뇨·고혈압으로 상한 혈관, 콩팥에만 있을까요?", ans:"심장 혈관도 같이 상해요 · 협심증 · 심근경색", to:[["heart","심장"]]},
- {id:"obesity", nm:"비만", hook:"뱃살 · 대사증후군",
+ {id:"obesity", bl:["비만은 덜 움직이고, 많이 먹고, 잠이 부족하고, 유전 영향까지 겹쳐서 지방이 쌓이는 거예요.","쌓인 지방은 당뇨, 고혈압, 고지혈증을 같이 불러요.","그 세 가지가 한꺼번에 오면, 혈관은 괜찮을까요?","심장병, 뇌졸중 위험이 올라가요. 대장암, 유방암처럼 비만과 관련된 암도 있어요."], nm:"비만", hook:"뱃살 · 대사증후군",
   what:"몸에 지방이 너무 많이 쌓인 상태", cause:"활동 부족 · 고칼로리 식사 · 수면 부족 · 유전", link:"당뇨·고혈압·고지혈증을 부르고, 심장병·뇌졸중과 대장·유방 등 여러 암 위험도 높여요",
   q:"비만이 위험을 높이는 건, 어디까지일까요?", o:[["당뇨 정도",0],["심장병 · 뇌졸중 · 암까지",1]],
   num:"심장 · 뇌 · 암", ex:"관상동맥질환 · 뇌졸중 · 대장·유방·신장 등 여러 암", src:"MSD 매뉴얼",
   br:"몸에 쌓인 지방, 뱃살로만 끝날까요?", ans:"혈관에는 심장병·뇌졸중 · 세포에는 암", to:[["heart","심장"],["cancer","암"]]},
- {id:"thyroid", nm:"갑상선 질환", hook:"결절이 있대요",
+ {id:"thyroid", bl:["갑상선은 목 앞에 있는 기관이에요. 검진에서 혹(결절)이 있다는 말을 많이 듣는데, 결절은 흔하고 그중 일부가 암이에요.","그런데 갑상선암이 나오면, 보험에서 일반 암 진단비가 다 나올까요?","대부분 유사암이라서 일반 암 진단비의 일부만 나와요. 상품마다 달라요.","그럼 일반 암 진단비는, 지금 얼마나 준비돼 있으세요?"], nm:"갑상선 질환", hook:"결절이 있대요",
   what:"목 앞 갑상선에 혹(결절)이 생기거나 기능이 변하는 병", cause:"결절은 흔하고, 그중 일부가 암이에요", link:"갑상선암은 대부분 유사암이라 진단비가 적게 나와요 · 다른 곳으로 옮겨 가면 확인이 필요해요",
   q:"갑상선암이면, 일반 암 진단비가 다 나올까요?", o:[["다 나와요",0],["적게 나와요",1]],
   num:"유사암", ex:"대부분 일반 암 진단비의 일부만 나와요 · 상품마다 달라요", src:"약관 확인",
@@ -3921,9 +3922,11 @@ function worryTalk(){ var w=worryById(S.rev.wp), a=S.rev.wa, open=!!S.rev.wb;
 function worryDrill(){ var i=(+S.rev.wd||0)%WORRY.length, w=WORRY[i], r=S.rev.wr||{};
   var row=function(k,lab,txt){ var on=!!r[k]; return '<button class="wd-r'+(on?' on':'')+'" data-act="wdRev" data-v="'+k+'" id="wd-'+k+'"><span class="k">'+lab+'</span>'+(on? '<b>'+txt+'</b>' : '<em>먼저 말해 보고, 눌러서 확인</em>')+'</button>'; };
   var dest=w.to.map(function(t){ return t[1]; }).join(" · ");
-  return {lead:"병명만 보고, 어떤 병인지 · 원인 · 암·뇌·심으로 어떻게 이을지 먼저 말해 보세요.",
-    html:'<div class="wd-card"><span class="wd-n num">'+(i+1)+' / '+WORRY.length+'</span><b class="wd-nm">'+w.nm+'</b><span class="wd-h">'+w.hook+'</span></div>'+
-     '<div class="wd-rows">'+row("what","어떤 병?",w.what)+row("cause","원인은?",w.cause)+row("link","암·뇌·심으로 이으면? → "+dest,w.link)+row("br","브릿지 한마디",w.br)+'</div>'+
+  return {lead:"병명만 보고 먼저 말해 보세요. 어떤 병인지 · 원인 · 브릿지 멘트로 암·뇌·심까지.",
+    html:'<div class="wd-card"><span class="wd-n num">'+(i+1)+' / '+WORRY.length+'</span><b class="wd-nm">'+w.nm+'</b><span class="wd-h">도착 → '+dest+'</span></div>'+
+     '<div class="wd-rows">'+row("what","어떤 병?",w.what)+row("cause","원인은?",w.cause)+'</div>'+
+     '<div class="wd-bh"><span>브릿지 멘트</span><em>원인에서 시작해 한 줄씩 이어 가요</em></div>'+
+     '<div class="wd-rows wd-bl">'+w.bl.map(function(t,j){ return row("b"+j,["① 원인에서","② 몸에서 생기는 일","③ 그것만 올까요?","④ 암·뇌·심 도착"][j],t); }).join("")+'</div>'+
      '<div class="wd-ctl"><button class="ghost" data-act="wdAll" id="wd-all">전부 보기</button><button class="btn" data-act="wdNext" data-v="-1" id="wd-prev">← 이전</button><button class="btn" data-act="wdNext" data-v="1" id="wd-next">다음 병 →</button></div>'}; }
 var WORRY_PAGE={title:"걱정되는 병", html:function(){
   var m=S.rev.wm==="drill"?"drill":"talk", v= m==="drill"? worryDrill() : worryTalk();
@@ -3931,7 +3934,7 @@ var WORRY_PAGE={title:"걱정되는 병", html:function(){
   return '<div class="slide">'+head("걱정되는 병","요즘 가장 걱정되는 병, 뭐예요?", v.lead)+seg+v.html+'</div>'; },
  notes:function(){ var w=worryById(S.rev.wp);
   return N("q","요즘 가장 걱정되는 병 있으세요? 주변에 그런 분이 계셨어요?")+N("say","고른 병을 먼저 같이 깊게 봐요. 그다음 '그것만 올까요?'로 원인이 같은 큰 병으로 이어요.")+
-   (w? N("q",w.q)+N("a",w.num+" · "+w.ex)+N("link",w.br)+N("say",w.ans) : "")+
+   (w? N("q",w.q)+N("a",w.num+" · "+w.ex)+w.bl.map(function(t,j){ return N(j===2?"link":"say",t); }).join("") : "")+
    N("tip","억지로 끌고 가지 않기 · 알츠하이머처럼 원인이 혈관이 아니면 '혈관 때문에 오는 것도 있어요'로 범위만 넓혀요. '혼자 연습'에서 병명만 보고 먼저 말해 본 뒤 하나씩 눌러 확인해요."); }};
 var TABS = [
   {id:"start", name:"시작", ic:"start", c:"var(--t-start)", pages:[{title:"나는 잘 준비하고 있을까",html:pCover,notes:nCover},{title:"보험을 준비하는 순서",html:pJourney,notes:nJourney}]},
@@ -4132,7 +4135,7 @@ document.addEventListener("click",function(e){
   else if(a==="worryB"){ S.rev.wb=!S.rev.wb; render(); }
   else if(a==="wMode"){ S.rev.wm=b.dataset.v; render(); $("stage").scrollTop=0; }
   else if(a==="wdRev"){ S.rev.wr=Object.assign({},S.rev.wr); S.rev.wr[b.dataset.v]=!S.rev.wr[b.dataset.v]; render(); }
-  else if(a==="wdAll"){ S.rev.wr={what:1,cause:1,link:1,br:1}; render(); }
+  else if(a==="wdAll"){ S.rev.wr={what:1,cause:1,b0:1,b1:1,b2:1,b3:1}; render(); }
   else if(a==="wdNext"){ var n=WORRY.length; S.rev.wd=(((+S.rev.wd||0)+(+b.dataset.v))%n+n)%n; S.rev.wr={}; render(); $("stage").scrollTop=0; }
   else if(a==="tchoice"){ S.rev.tc=b.dataset.v; if(!S.rev.tc) S.rev.drug=""; render(); $("stage").scrollTop=0; }
   else if(a==="drug"){ S.rev.drug=b.dataset.v; render(); }
