@@ -2087,6 +2087,7 @@ button.whybtn.on{outline:2px solid var(--tc,#1d4ed8)}
 .tc-doc{display:flex;flex-direction:column;gap:14px;margin-top:4px}.tc-doc .bubble .k{font-size:12.5px;color:var(--tc);font-weight:700}
 .tc-picked{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-radius:16px;background:var(--card)}.tc-picked .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--tc);color:#fff}.tc-picked b{font-size:17px;font-weight:800;letter-spacing:-.03em}.tc-again{margin-left:auto;border:0;background:var(--bg);border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer}
 .tc-pt{font-size:15px;color:var(--muted);font-weight:600}.tc-pt b{color:var(--ink)}.tc-doc .abgrid:not(.picked) .big-ab{min-height:clamp(180px,24vh,240px);gap:14px;padding:22px}.tc-doc .abgrid:not(.picked) .big-ab .ab{width:56px;height:56px;font-size:28px;border-radius:16px}.tc-doc .abgrid:not(.picked) .big-ab h3{font-size:clamp(20px,2.3vw,28px)}
+.wr-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media (max-width:900px){.wr-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:560px){.wr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}.wr-c{border:0;background:var(--card);border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:4px;text-align:left;cursor:pointer;font:inherit;color:inherit;min-height:92px;justify-content:center;transition:background .15s}.wr-c:hover{background:var(--card2)}.wr-c b{font-size:19px;font-weight:800;letter-spacing:-.03em}.wr-c span{font-size:13px;color:var(--muted)}.wr-q{gap:14px}.wr-q .k{color:var(--tc)}.wr-opts{display:flex;flex-wrap:wrap;gap:8px}.wr-o{border:0;background:var(--bg);border-radius:14px;padding:12px 18px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;color:var(--ink)}.wr-o.ok{background:var(--ok);color:#fff}.wr-o.no{background:var(--warn-soft);color:var(--warn)}.wr-o.dim{opacity:.45}.wr-res{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:16px;background:var(--bg)}.wr-mark{align-self:flex-start;font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:999px}.wr-mark.ok{background:var(--ok-soft);color:var(--ok)}.wr-mark.no{background:var(--warn-soft);color:var(--warn)}.wr-num{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.04em;color:var(--tc);line-height:1.2}.wr-res small{font-size:12px;color:var(--muted2)}.wr-br{align-items:flex-start;gap:8px;padding:24px 26px}.wr-br b{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.035em;line-height:1.35;color:#fff}.wr-br .k{color:#FFB46E!important}.wr-ans{font-size:clamp(18px,2vw,22px);font-weight:700;color:#FFB46E}.wr-go{display:flex;flex-wrap:wrap;gap:10px}.wr-go .btn{height:54px;padding:0 24px;font-size:16px}
 /* 폰 스크롤: 바깥 문서는 고정, 안쪽 화면만 스크롤 · 시트·첫 화면 아래쪽 잘림 방지 */
 html,body{margin:0;overflow:hidden}
 .app{height:100%;height:100dvh;box-sizing:border-box}
@@ -3852,8 +3853,77 @@ function pdfUpload(kind, files){ if(!files||!files.length) return; S.pdfBusy=tru
         cfg.plans=planList().concat([p]); saveCfg(); S.planSel=id; S.planPick=true; S.planEdit=true; S.planMgr=true; S.planOn={};
         if(r.total&&r.sum!==r.total) S.pdfErr="담보 보험료 합계("+r.sum.toLocaleString("ko-KR")+"원)가 설계서 합계("+r.total.toLocaleString("ko-KR")+"원)와 달라요 · 빠진 담보가 없는지 확인해 주세요"; } }
     render(); if(S._scrollCmp){ S._scrollCmp=false; setTimeout(function(){ var el=document.querySelector(".pc-steps")||document.querySelector(".pc-cmp"); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); },60); } }).catch(function(e){ S.pdfBusy=false; S.pdfErr= (e&&e.message==="load")? "PDF 읽기 도구를 못 불러왔어요 · 인터넷 연결을 확인해 주세요" : "PDF를 읽지 못했어요 · 비밀번호가 걸린 파일인지 확인해 주세요"; render(); }); }
+/* ================= 걱정되는 병 → 암·뇌·심 ================= */
+var WORRY=[
+ {id:"dementia", nm:"치매", hook:"깜빡깜빡 · 부모님",
+  q:"치매 중에, 혈관 때문에 오는 치매도 있을까요?", o:[["있어요",1],["없어요",0]],
+  num:"20~30%", ex:"혈관성 치매 · 뇌혈관이 막히거나 터져서 생겨요", src:"서울아산병원",
+  br:"그럼 뇌혈관이 막히거나 터지면, 치매만 올까요?", ans:"그보다 먼저 뇌경색 · 뇌출혈이 와요", to:[["brain","뇌"]]},
+ {id:"bp", nm:"고혈압", hook:"혈압약 · 두통",
+  q:"뇌졸중을 부르는 것 중, 고칠 수 있는데 가장 흔한 건?", o:[["고혈압",1],["흡연",0],["당뇨",0]],
+  num:"고혈압", ex:"고칠 수 있는 뇌졸중 위험 요인 중 가장 흔해요", src:"질병관리청",
+  br:"높은 압력을 매일 받는 뇌혈관, 계속 버틸 수 있을까요?", ans:"터지면 뇌출혈 · 막히면 뇌경색", to:[["brain","뇌"],["heart","심장"]]},
+ {id:"dm", nm:"당뇨", hook:"당 수치 · 공복혈당",
+  q:"당뇨가 있으면, 심장·혈관 병 위험은 어떨까요?", o:[["비슷해요",0],["2~5배 높아요",1]],
+  num:"최대 5배", ex:"남성 2~3배 · 여성 3~5배", src:"질병관리청",
+  br:"당이 많은 피가 매일 지나가는 심장 혈관, 괜찮을까요?", ans:"좁아지면 협심증 · 막히면 심근경색", to:[["heart","심장"]]},
+ {id:"chol", nm:"콜레스테롤", hook:"고지혈증 · LDL",
+  q:"LDL 콜레스테롤이 높으면, 어떤 뇌졸중 위험이 커질까요?", o:[["혈관이 막히는 뇌경색",1],["혈관이 터지는 뇌출혈",0]],
+  num:"뇌경색", ex:"LDL이 높을수록 혈관이 막히는 뇌졸중 위험이 커져요", src:"질병관리청",
+  br:"혈관 벽에 쌓이는 기름, 머리에만 쌓일까요?", ans:"심장 혈관에 쌓이면 협심증 · 심근경색", to:[["heart","심장"],["brain","뇌"]]},
+ {id:"af", nm:"두근거림", hook:"부정맥 · 심방세동",
+  q:"심방세동이 있으면, 뇌졸중 위험은 몇 배일까요?", o:[["2배",0],["5배",1],["10배",0]],
+  num:"약 5배", ex:"심장에 고인 피가 덩어리(피떡)가 돼요 · 뇌경색 약 20%가 심장에서 온 피떡", src:"대한부정맥학회 · 질병관리청",
+  br:"심장에서 생긴 피떡이 머리로 가면요?", ans:"뇌혈관을 막아요 · 뇌경색", to:[["brain","뇌"]]},
+ {id:"smoke", nm:"담배", hook:"끊어야 하는데",
+  q:"담배를 피우면, 뇌졸중 위험은 어떨까요?", o:[["비슷해요",0],["약 2배",1]],
+  num:"약 2배", ex:"안 피우는 사람보다 뇌졸중 위험이 약 2배", src:"질병관리청",
+  br:"담배 연기, 폐만 지나갈까요?", ans:"폐에는 암 · 혈관에는 뇌졸중", to:[["cancer","암"],["brain","뇌"]]},
+ {id:"stomach", nm:"위염 · 속쓰림", hook:"헬리코박터",
+  q:"헬리코박터가 오래 있으면, 무엇의 위험이 커질까요?", o:[["위암",1],["소화불량만",0]],
+  num:"위암", ex:"오래된 헬리코박터 감염은 위암 위험을 높여요", src:"MSD 매뉴얼",
+  br:"속쓰림인 줄 알았는데, 위암이라면요?", ans:"암 진단비 · 치료비가 충분한지 볼게요", to:[["cancer","암"]]},
+ {id:"liver", nm:"간 수치", hook:"B형간염 · 술",
+  q:"우리나라 간암, 가장 큰 원인은 뭘까요?", o:[["술",0],["간염",1]],
+  num:"4명 중 3명", ex:"국내 간암 환자 약 4분의 3이 간염 때문이에요", src:"서울아산병원 교수 인터뷰",
+  br:"간염이 오래가면, 어디까지 갈까요?", ans:"간경변을 거쳐 간암까지", to:[["cancer","암"]]},
+ {id:"polyp", nm:"대장 용종", hook:"내시경에서 뗐어요",
+  q:"선종성 용종을 그냥 두면, 어떻게 될까요?", o:[["저절로 없어져요",0],["일부는 암이 돼요",1]],
+  num:"약 1/3", ex:"3~5년에 걸쳐 암으로 진행 · 대장암 95%가 용종에서", src:"서울아산병원",
+  br:"그럼 대장암이 오면, 진단비는 충분할까요?", ans:"암 진단비 · 치료비가 충분한지 볼게요", to:[["cancer","암"]]},
+ {id:"sleep", nm:"코골이", hook:"자다가 숨이 멈춰요",
+  q:"수면무호흡을 그냥 두면, 어떻게 될까요?", o:[["피곤하기만 해요",0],["혈압 · 심장까지 이어져요",1]],
+  num:"혈압 · 심장", ex:"그냥 두면 고혈압 · 심혈관 질환으로 이어질 수 있어요", src:"질병관리청",
+  br:"자는 동안 숨이 멈출 때마다, 심장은 괜찮을까요?", ans:"고혈압 · 심혈관 질환", to:[["heart","심장"]]},
+ {id:"thyroid", nm:"갑상선", hook:"결절이 있대요",
+  q:"갑상선암이면, 일반 암 진단비가 다 나올까요?", o:[["다 나와요",0],["적게 나와요",1]],
+  num:"유사암", ex:"대부분 일반 암 진단비의 일부만 나와요 · 상품마다 달라요", src:"약관 확인",
+  br:"그런데 다른 곳으로 옮겨 가면요?", ans:"전이되면 일반 암 진단비가 나오는지 확인", to:[["cancer","암"]]}
+];
+function wjo(t){ var c=t.charCodeAt(t.length-1)-0xAC00; return (c>=0&&c<11172&&c%28)?"을":"를"; }
+function worryById(id){ for(var i=0;i<WORRY.length;i++) if(WORRY[i].id===id) return WORRY[i]; return null; }
+var WORRY_PAGE={title:"걱정되는 병", html:function(){
+  var w=worryById(S.rev.wp), a=S.rev.wa, open=!!S.rev.wb;
+  var top= w? '<div class="tc-picked"><span class="tc-pt"><b>'+w.nm+'</b>'+wjo(w.nm)+' 골랐어요</span><button class="tc-again" data-act="worry" data-v="" id="wr-again">다른 병 고르기</button></div>'
+    : '<div class="wr-grid">'+WORRY.map(function(x){ return '<button class="wr-c" data-act="worry" data-v="'+x.id+'" id="wr-'+x.id+'"><b>'+x.nm+'</b><span>'+x.hook+'</span></button>'; }).join("")+'</div>';
+  var body='';
+  if(w){
+    var ok= a!==undefined&&a!==""&&w.o[+a]&&w.o[+a][1];
+    body+='<div class="card wr-q"><span class="k">퀴즈</span><b class="qline">'+w.q+'</b><div class="wr-opts">'+w.o.map(function(o,i){ var st= a===undefined||a===""? "" : (o[1]?" ok":(String(i)===String(a)?" no":" dim")); return '<button class="wr-o'+st+'" data-act="worryA" data-v="'+i+'" id="wr-o'+i+'">'+o[0]+'</button>'; }).join("")+'</div>'+
+      (a===undefined||a===""? '' : '<div class="wr-res"><span class="wr-mark '+(ok?"ok":"no")+'">'+(ok?"맞아요":"아쉬워요")+'</span><b class="wr-num">'+w.num+'</b><span class="d ink">'+w.ex+'</span><small>'+w.src+'</small></div>')+'</div>';
+    if(a!==undefined&&a!==""){
+      body+='<button class="card navy wr-br'+(open?' open':'')+'" data-act="worryB" id="wr-br"><span class="k">이어지는 질문</span><b>'+w.br+'</b>'+(open? '<span class="wr-ans">'+w.ans+'</span>' : '<span class="tap">눌러서 보기</span>')+'</button>';
+      if(open) body+='<div class="wr-go">'+w.to.map(function(t){ return '<button class="btn" data-act="jgo" data-v="'+t[0]+'" id="wr-go-'+t[0]+'">'+t[1]+' 탭에서 같이 보기 →</button>'; }).join("")+'</div>';
+    }
+  }
+  return '<div class="slide">'+head("걱정되는 병","요즘 가장 걱정되는 병, 뭐예요?", w? "" : "하나 고르면, 퀴즈로 같이 볼게요.")+top+body+'</div>'; },
+ notes:function(){ var w=worryById(S.rev.wp);
+  return N("q","요즘 가장 걱정되는 병 있으세요? 주변에 그런 분이 계셨어요?")+N("say","고객이 고른 병을 무시하지 말고, 퀴즈로 먼저 같이 깊게 봐요.")+
+   (w? N("q",w.q)+N("a",w.num+" · "+w.ex)+N("link",w.br)+N("say",w.ans) : "")+
+   N("tip","알츠하이머처럼 원인이 혈관이 아닌 경우엔 억지로 바꾸지 말고 '혈관 때문에 오는 것도 있어요'로 범위를 넓혀요. 근거: "+(w?w.src:"서울아산병원 · 질병관리청 · 대한부정맥학회 · MSD 매뉴얼")+"."); }};
 var TABS = [
   {id:"start", name:"시작", ic:"start", c:"var(--t-start)", pages:[{title:"나는 잘 준비하고 있을까",html:pCover,notes:nCover},{title:"보험을 준비하는 순서",html:pJourney,notes:nJourney}]},
+  {id:"worry", name:"걱정되는 병", ic:"search", c:"var(--t-life)", pages:[WORRY_PAGE]},
   {id:"cancer", name:"암", ic:"cancer", c:"var(--t-cancer)", pages:CANCER},
   {id:"vessel", name:"혈관", ic:"vessel", c:"var(--t-vessel)", pages:VESSEL},
   {id:"brain", name:"뇌", ic:"brain", c:"var(--t-brain)", pages:BRAIN},
@@ -4045,6 +4115,9 @@ document.addEventListener("click",function(e){
   else if(a==="rev"){ S.rev[b.dataset.k]=!S.rev[b.dataset.k]; render(); var rb=$(b.id); if(rb){ rb.focus(); if(b.dataset.k==="peak"&&rb.scrollIntoView) rb.scrollIntoView({block:"nearest",behavior:"smooth"}); } }
   else if(a==="quiz"){ S.rev[b.dataset.k]=b.dataset.v; render(); }
   else if(a==="meta"){ S.rev.meta=true; S.rev.metaPick=b.dataset.v; render(); }
+  else if(a==="worry"){ S.rev.wp=b.dataset.v; S.rev.wa=""; S.rev.wb=false; render(); $("stage").scrollTop=0; }
+  else if(a==="worryA"){ S.rev.wa=b.dataset.v; render(); }
+  else if(a==="worryB"){ S.rev.wb=!S.rev.wb; render(); }
   else if(a==="tchoice"){ S.rev.tc=b.dataset.v; if(!S.rev.tc) S.rev.drug=""; render(); $("stage").scrollTop=0; }
   else if(a==="drug"){ S.rev.drug=b.dataset.v; render(); }
   else if(a==="jtap"){ if(S.journey>=JOURNEY.length) return; S.journey++; render(); }
