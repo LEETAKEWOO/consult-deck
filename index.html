@@ -2084,6 +2084,7 @@ button.whybtn.on{outline:2px solid var(--tc,#1d4ed8)}
 .cl-col li em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--warn)}
 .cl-col .cl-none{margin:0;font-size:13px;color:var(--muted)}
 @media (max-width:760px){.cl-gd{grid-template-columns:minmax(0,1fr)}.cl-gr{grid-template-columns:auto minmax(0,1fr) auto auto;row-gap:10px}.cl-gb{grid-column:1/-1;grid-row:2}.cl-hero2{padding:18px}}
+.tc-doc{display:flex;flex-direction:column;gap:14px;margin-top:4px}.tc-doc .bubble .k{font-size:12.5px;color:var(--tc);font-weight:700}
 /* 폰 스크롤: 바깥 문서는 고정, 안쪽 화면만 스크롤 · 시트·첫 화면 아래쪽 잘림 방지 */
 html,body{margin:0;overflow:hidden}
 .app{height:100%;height:100dvh;box-sizing:border-box}
@@ -2472,13 +2473,14 @@ var CANCER = [
       '<button class="card tch'+(c==="full"?" on":"")+'" data-act="tchoice" data-v="full" id="tc-full"><span class="n">2</span><b>충분한 치료</b><span class="d">필요한 치료를 끝까지 받아요</span></button>'+
     '</div>'+
     (c==="give"? '<div class="card tcr"><span class="d ink">비용은 줄지만, 고를 수 있는 치료도 같이 줄어요.</span></div>':'')+
-    (c==="full"? '<div class="grid2 gb"><div class="card"><span class="k">급여</span><h3>건강보험이 되는 치료</h3><span class="big num c">5<small>%</small></span><span class="d ink">암 환자는 산정특례로 진료비의 5%만 내요</span></div>'+
+    (c==="full"? '<div class="tc-doc">'+drugHTML()+'</div>' : '')+
+    (c==="full"&&S.rev.drug? '<div class="grid2 gb"><div class="card"><span class="k">급여</span><h3>건강보험이 되는 치료</h3><span class="big num c">5<small>%</small></span><span class="d ink">암 환자는 산정특례로 진료비의 5%만 내요</span></div>'+
       '<div class="card warn"><span class="k">비급여</span><h3>건강보험이 안 되는 치료</h3><span class="big num">'+fmt(cfg.nonCov)+'<small>만원 이상</small></span><span class="d ink">표적·면역항암처럼 새로운 치료는 비급여인 경우가 많아요</span></div></div>':'')+
     '<p class="src">산정특례 본인부담 5%는 건강보험 급여 진료비에만 적용돼요. 비급여 금액은 비급여 항암 3회 영수증 기준(AP 자료).</p></div>'+(vo?'':'</div>')+'</div>'; },
    notes:function(){ return N("say","(화면 누르기) 치료비가 커지면 두 갈래로 나뉘어요. 치료를 포기하거나, 충분히 치료받거나.")+
     N("q","고객님이라면 어느 쪽을 고르시겠어요?")+N("a","충분한 치료요")+
-    N("say","그렇죠. 충분히 치료받으면 급여는 건강보험이 도와줘서 5%만 내요. 그런데 비급여는 지원이 없어서, 최소 3천만 원 정도 들어요.")+
-    N("q","급여, 비급여 들어 보셨죠?")+N("a","급여는 건강보험 되는 거, 비급여는 안 되는 거")+
+    N("say","(A·B 중 하나 누르면 급여·비급여 정리가 나와요) 그렇죠. 충분히 치료받으면 급여는 건강보험이 도와줘서 5%만 내요. 그런데 비급여는 지원이 없어서, 최소 3천만 원 정도 들어요.")+
+    N("say","(충분한 치료 누르기) 충분히 치료받기로 하면, 의사가 이렇게 물어봐요.")+drugNotes()+N("q","급여, 비급여 들어 보셨죠?")+N("a","급여는 건강보험 되는 거, 비급여는 안 되는 거")+
     N("link","(다음 장 제목) 충분히 치료받는 동안, 일은 계속할 수 있을까요?"); }},
   {title:"치료하는 동안", html:function(){
     var rows=cancerCosts().slice(1), mx=Math.max.apply(null,rows.map(function(r){return r[2];})), sum=rows.reduce(function(a,r){return a+r[2];},0);
@@ -2527,12 +2529,13 @@ var CANCER = [
     N("say","갑상선암으로 1,000만 원 받았는데, 전이됐다고 5,000만 원이 또 나오진 않아요. 처음 들으셨죠? 약관에 원발암이라는 게 있어서, 처음 생긴 곳 기준으로만 보장돼요. (아래 카드 누르기) 그래서 전이·재발 담보가 중요해요.")+
     N("tip","고객이 ‘그럼 2차암은요?’라고 물으면: 새로 생긴 2차암은 별개 진단이라 조건에 따라 일반암이 나올 수 있어요. 다만 ‘최초 1회’ 조건이면 한 번 받고 끝이라, 그래서 재진단암 담보가 필요하다로 연결.")+
     N("q","혈관을 타고 퍼진 암세포는 눈에 안 보일 만큼 작기도 해요. 그럼 그 암세포는, 어떻게 잡을 수 있을까요?")+N("a","약으로요? / 항암이요")+
-    N("link","네, 약도 혈관을 타고 온몸으로 가요. 그게 항암 치료예요. 그때 의사가 이렇게 물어봐요."); }},
-  {title:"항암제 선택", html:function(){ var p=S.rev.drug;
-    return '<div class="slide">'+head("치료","의사가 묻습니다. 어떤 치료를 받으시겠어요?")+
-    '<div class="txrow"><div class="txq"><span class="k">암세포가 혈관을 타고 퍼졌다면</span><b>그 암세포는, 어떻게 잡을 수 있을까요?</b></div>'+
+    N("link","네, 약도 혈관을 타고 온몸으로 가요. 그게 항암 치료예요. 그때 의사가 이렇게 물어봐요."); }}
+];
+
+function drugHTML(){ var p=S.rev.drug;
+  return '<div class="txrow"><div class="txq"><span class="k">암세포가 혈관을 타고 퍼졌다면</span><b>그 암세포는, 어떻게 잡을 수 있을까요?</b></div>'+
     '<div class="doc"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" class="dbg"/><circle cx="60" cy="44" r="18" class="dface"/><path d="M42 40c2-14 34-14 36 0-6-6-30-6-36 0z" class="dhair"/><path d="M26 112c2-26 16-36 34-36s32 10 34 36z" class="dcoat"/><path d="M60 78v30M52 78l8 10 8-10" class="dline"/><path d="M48 90c0 10 4 14 10 14" class="dline"/><circle cx="58" cy="105" r="3" class="dline"/></svg>'+
-      '<div class="bubble"><b>A 치료와 B 치료가 있어요.</b><span>어떤 치료를 받으시겠어요?</span></div></div></div>'+
+      '<div class="bubble"><span class="k">의사가 묻습니다</span><b>A 치료와 B 치료가 있어요.</b><span>어떤 치료를 받으시겠어요?</span></div></div></div>'+
     '<div class="grid2 abgrid'+(p?' picked':'')+'">'+
       '<button class="card choice-ab big-ab'+(p==="a"?" on":"")+'" data-act="drug" data-v="a" id="drug-a"><span class="ab">A</span><h3>빠르게 자라는 세포를<br>공격하는 기술</h3></button>'+
       '<button class="card choice-ab big-ab'+(p==="b"?" on":"")+'" data-act="drug" data-v="b" id="drug-b"><span class="ab">B</span><h3>암세포만 따로 노려서<br>공격하는 기술</h3></button>'+
@@ -2544,14 +2547,12 @@ var CANCER = [
       '<tr><td><b>5-FU 계열</b><br><span class="d">대장·위암 등</span></td><td class="r" style="font-weight:500">입안 염증, 설사, 피로</td></tr>'+
       '</tbody></table><span class="d">대부분 건강보험이 돼서 본인 부담은 적은 편이에요. 부작용은 사람마다 정도가 달라요.</span></div>' : '')+
     (p==="b"? '<div class="split"><div class="card"><h3>B 기술 · 표적·면역항암제는 이런 약들이에요</h3><span class="d ink">암세포의 특정 표적을 막거나, 내 면역세포가 암을 공격하게 도와요.</span><table class="mini"><tbody><tr><td><b>아바스틴</b><br><span class="d">대장·직장·폐·유방암 표적치료제</span></td><td class="r">한 달 약값 500만원</td></tr><tr><td><b>넥사바</b><br><span class="d">신장암·간암 치료제</span></td><td class="r">간암 1년 3,700만원</td></tr><tr><td><b>제바린</b><br><span class="d">악성 림프종 치료제</span></td><td class="r">1회 투여 2,000만원</td></tr></tbody></table><span class="src">AP 자료 기준 금액. 급여 여부는 암 종류와 치료 단계에 따라 바뀌어요.</span></div>'+
-      '<div class="card"><h3>실제 항암 치료비 영수증 <small class="rc">(선택진료비, 실비 X)</small></h3><table class="mini"><tbody><tr><td>1차 치료</td><td class="r">1,300만원</td></tr><tr><td>2차 치료</td><td class="r">500만원</td></tr><tr><td>3차 치료</td><td class="r">1,100만원</td></tr><tr><td><b>합계</b></td><td class="r" style="color:var(--tc)">약 3,000만원</td></tr></tbody></table><div class="emph">표적항암치료비용</div><span class="src">선택진료비가 있던 때(2018년 폐지 전)의 영수증이에요. 실손 보장은 가입 시기·약관마다 달라요.</span></div></div>' : '')+
-    '</div>'; },
-   notes:function(){ return N("tip","고객이 물으면: 처음 암은 병기에 따라 수술만 하거나, 수술 전후로 항암을 함께 해요. 전이·재발은 수술로 다 떼어 내기 어려워 항암(표적·면역 포함)이 중심이에요. 혈액암은 수술 없이 항암이 기본이에요.")+N("say","의사분이 똑같이 물어보실 거예요. A는 빠르게 자라는 세포를 공격하는 기술, B는 암세포만 따로 노려서 공격하는 기술이에요.")+
+      '<div class="card"><h3>실제 항암 치료비 영수증 <small class="rc">(선택진료비, 실비 X)</small></h3><table class="mini"><tbody><tr><td>1차 치료</td><td class="r">1,300만원</td></tr><tr><td>2차 치료</td><td class="r">500만원</td></tr><tr><td>3차 치료</td><td class="r">1,100만원</td></tr><tr><td><b>합계</b></td><td class="r" style="color:var(--tc)">약 3,000만원</td></tr></tbody></table><div class="emph">표적항암치료비용</div><span class="src">선택진료비가 있던 때(2018년 폐지 전)의 영수증이에요. 실손 보장은 가입 시기·약관마다 달라요.</span></div></div>' : '');
+}
+function drugNotes(){ return N("tip","고객이 물으면: 처음 암은 병기에 따라 수술만 하거나, 수술 전후로 항암을 함께 해요. 전이·재발은 수술로 다 떼어 내기 어려워 항암(표적·면역 포함)이 중심이에요. 혈액암은 수술 없이 항암이 기본이에요.")+N("say","의사분이 똑같이 물어보실 거예요. A는 빠르게 자라는 세포를 공격하는 기술, B는 암세포만 따로 노려서 공격하는 기술이에요.")+
     N("q","둘 중에 어떤 걸 고르시겠어요?")+N("a","B요")+
     N("say","대부분 B를 고르세요. 그런데 B는 건강보험이 안 되는 경우가 많아요. 실제 영수증을 보면 세 번 치료에 약 3천만 원이에요. 이게 표적항암치료비용이에요.")+
-    N("tip","고객이 A를 누르면 부작용 약 표가, B를 누르면 비용 표가 나와요. ‘선택진료비’, ‘비급여 항암제는 실비가 안 된다’ 표현은 쓰지 않기(선택진료비 2018년 폐지, 실손 보장은 가입 시기·약관마다 다름).")+
-    ""; }}
-];
+    N("tip","고객이 A를 누르면 부작용 약 표가, B를 누르면 비용 표가 나와요. ‘선택진료비’, ‘비급여 항암제는 실비가 안 된다’ 표현은 쓰지 않기(선택진료비 2018년 폐지, 실손 보장은 가입 시기·약관마다 다름)."); }
 
 /* ================= 페이지: 혈관 ================= */
 var VRISK=[["고혈압","혈관이 늘 높은 압력을 받아요"],["당뇨·고혈당","혈관 벽이 상해요"],["콜레스테롤","혈관에 쌓여 통로를 좁혀요"],["흡연","혈관을 좁히고 굳게 만들어요"],["비만·운동 부족","혈압·혈당 관리가 어려워져요"],["스트레스·수면 부족","혈압이 오르기 쉬워요"],["짜고 기름진 식사","혈압과 콜레스테롤을 올려요"],["가족력","부모·형제가 뇌졸중·심장병을 겪었어요"],["잦은 음주","혈압을 올려요"]];
