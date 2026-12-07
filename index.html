@@ -2085,6 +2085,8 @@ button.whybtn.on{outline:2px solid var(--tc,#1d4ed8)}
 .cl-col .cl-none{margin:0;font-size:13px;color:var(--muted)}
 @media (max-width:760px){.cl-gd{grid-template-columns:minmax(0,1fr)}.cl-gr{grid-template-columns:auto minmax(0,1fr) auto auto;row-gap:10px}.cl-gb{grid-column:1/-1;grid-row:2}.cl-hero2{padding:18px}}
 .tc-doc{display:flex;flex-direction:column;gap:14px;margin-top:4px}.tc-doc .bubble .k{font-size:12.5px;color:var(--tc);font-weight:700}
+.tc-picked{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-radius:16px;background:var(--card)}.tc-picked .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--tc);color:#fff}.tc-picked b{font-size:17px;font-weight:800;letter-spacing:-.03em}.tc-again{margin-left:auto;border:0;background:var(--bg);border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.tc-pt{font-size:15px;color:var(--muted);font-weight:600}.tc-pt b{color:var(--ink)}.tc-doc .abgrid:not(.picked) .big-ab{min-height:clamp(180px,24vh,240px);gap:14px;padding:22px}.tc-doc .abgrid:not(.picked) .big-ab .ab{width:56px;height:56px;font-size:28px;border-radius:16px}.tc-doc .abgrid:not(.picked) .big-ab h3{font-size:clamp(20px,2.3vw,28px)}
 /* 폰 스크롤: 바깥 문서는 고정, 안쪽 화면만 스크롤 · 시트·첫 화면 아래쪽 잘림 방지 */
 html,body{margin:0;overflow:hidden}
 .app{height:100%;height:100dvh;box-sizing:border-box}
@@ -2468,10 +2470,11 @@ var CANCER = [
     var vo=S.rev.tcopen;
     return '<div class="slide">'+head("암 · 치료비","치료비용이 커졌을 때 생기는 2가지 선택")+
     (vo?'':'<div class="tveil" role="button" tabindex="0" data-act="rev" data-k="tcopen" id="tc-open" aria-label="내용 보기"><span class="tveil-tap">눌러서 보기</span>')+'<div class="tveil-body'+(vo?'':' veiled')+'">'+
+    (c? '<div class="tc-picked"><span class="n">'+(c==="give"?1:2)+'</span><span class="tc-pt"><b>'+(c==="give"?"치료 포기":"충분한 치료")+'</b>를 골랐어요</span><button class="tc-again" data-act="tchoice" data-v="" id="tc-again">다시 고르기</button></div>' :
     '<div class="grid2 tcg">'+
-      '<button class="card tch'+(c==="give"?" on":"")+'" data-act="tchoice" data-v="give" id="tc-give"><span class="n">1</span><b>치료 포기</b><span class="d">비용 때문에 치료를 줄이거나 멈춰요</span></button>'+
-      '<button class="card tch'+(c==="full"?" on":"")+'" data-act="tchoice" data-v="full" id="tc-full"><span class="n">2</span><b>충분한 치료</b><span class="d">필요한 치료를 끝까지 받아요</span></button>'+
-    '</div>'+
+      '<button class="card tch" data-act="tchoice" data-v="give" id="tc-give"><span class="n">1</span><b>치료 포기</b><span class="d">비용 때문에 치료를 줄이거나 멈춰요</span></button>'+
+      '<button class="card tch" data-act="tchoice" data-v="full" id="tc-full"><span class="n">2</span><b>충분한 치료</b><span class="d">필요한 치료를 끝까지 받아요</span></button>'+
+    '</div>')+
     (c==="give"? '<div class="card tcr"><span class="d ink">비용은 줄지만, 고를 수 있는 치료도 같이 줄어요.</span></div>':'')+
     (c==="full"? '<div class="tc-doc">'+drugHTML()+'</div>' : '')+
     (c==="full"&&S.rev.drug? '<div class="grid2 gb"><div class="card"><span class="k">급여</span><h3>건강보험이 되는 치료</h3><span class="big num c">5<small>%</small></span><span class="d ink">암 환자는 산정특례로 진료비의 5%만 내요</span></div>'+
@@ -4042,7 +4045,7 @@ document.addEventListener("click",function(e){
   else if(a==="rev"){ S.rev[b.dataset.k]=!S.rev[b.dataset.k]; render(); var rb=$(b.id); if(rb){ rb.focus(); if(b.dataset.k==="peak"&&rb.scrollIntoView) rb.scrollIntoView({block:"nearest",behavior:"smooth"}); } }
   else if(a==="quiz"){ S.rev[b.dataset.k]=b.dataset.v; render(); }
   else if(a==="meta"){ S.rev.meta=true; S.rev.metaPick=b.dataset.v; render(); }
-  else if(a==="tchoice"){ S.rev.tc=b.dataset.v; render(); }
+  else if(a==="tchoice"){ S.rev.tc=b.dataset.v; if(!S.rev.tc) S.rev.drug=""; render(); $("stage").scrollTop=0; }
   else if(a==="drug"){ S.rev.drug=b.dataset.v; render(); }
   else if(a==="jtap"){ if(S.journey>=JOURNEY.length) return; S.journey++; render(); }
   else if(a==="step"){ var k=b.dataset.k, mx=+b.dataset.max; S.rev[k]=Math.min(mx,(S.rev[k]||0)+1); render(); var g=$(b.id); if(g) g.focus(); }
